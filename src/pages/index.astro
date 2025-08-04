@@ -1,5 +1,7 @@
 ---
-
+import '../styles/global.css';
+import Navigation from '../components/Navigation.svelte';
+import HeroSection from '../components/HeroSection.svelte';
 ---
 
 <html lang="en">
@@ -8,9 +10,52 @@
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>DomainShield - Your Domain's Personal Bodyguard</title>
+		<meta name="description" content="Never lose a domain again. 24/7 monitoring and alerts for domain expiry protection." />
 	</head>
-	<body>
-		<h1>Astro</h1>
+	<body class="bg-gray-50">
+		<Navigation client:load />
+		
+		<!-- Main content with proper spacing for fixed navigation -->
+		<main>
+			<!-- Hero Section -->
+			<HeroSection client:load />
+			
+			<!-- Placeholder sections for navigation testing -->
+			<section id="how-it-works" class="py-20 bg-white">
+				<div class="container mx-auto px-4">
+					<h2 class="text-3xl font-display font-bold text-center">How It Works</h2>
+					<p class="text-center text-gray-600 mt-4">Placeholder section for testing navigation</p>
+				</div>
+			</section>
+			
+			<section id="pricing" class="py-20 bg-gray-50">
+				<div class="container mx-auto px-4">
+					<h2 class="text-3xl font-display font-bold text-center">Pricing</h2>
+					<p class="text-center text-gray-600 mt-4">Placeholder section for testing navigation</p>
+				</div>
+			</section>
+			
+			<section id="success-stories" class="py-20 bg-white">
+				<div class="container mx-auto px-4">
+					<h2 class="text-3xl font-display font-bold text-center">Success Stories</h2>
+					<p class="text-center text-gray-600 mt-4">Placeholder section for testing navigation</p>
+				</div>
+			</section>
+			
+			<section id="questions" class="py-20 bg-gray-50">
+				<div class="container mx-auto px-4">
+					<h2 class="text-3xl font-display font-bold text-center">Questions</h2>
+					<p class="text-center text-gray-600 mt-4">Placeholder section for testing navigation</p>
+				</div>
+			</section>
+			
+			<section id="get-started" class="py-20 bg-primary-600 text-white">
+				<div class="container mx-auto px-4">
+					<h2 class="text-3xl font-display font-bold text-center">Get Started</h2>
+					<p class="text-center mt-4">Placeholder section for CTA destination</p>
+				</div>
+			</section>
+		</main>
 	</body>
 </html>

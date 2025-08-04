@@ -1,43 +1,96 @@
-# Astro Starter Kit: Minimal
+# DomainShield Landing Page
 
-```sh
-bun create astro@latest -- --template minimal
+A conversion-optimized landing page for DomainShield - Your Domain's Personal Bodyguard.
+
+## Tech Stack
+
+- **Runtime**: Bun
+- **Framework**: Astro
+- **UI Islands**: Svelte 5
+- **Styling**: Tailwind CSS
+- **Linting/Formatting**: BiomeJS
+- **Backend**: Supabase (Auth + Database + Edge Functions)
+- **Analytics**: PostHog
+
+## Project Structure
+
+```
+src/
+├── components/     # Svelte components for interactive islands
+├── pages/         # Astro pages
+├── styles/        # Global CSS and Tailwind styles
+├── utils/         # Utility functions (Supabase, PostHog, etc.)
+└── types/         # TypeScript type definitions
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Getting Started
 
-## 🚀 Project Structure
+1. **Install dependencies**:
+   ```bash
+   bun install
+   ```
 
-Inside of your Astro project, you'll see the following folders and files:
+2. **Set up environment variables**:
+   ```bash
+   cp .env.example .env
+   ```
+   Fill in your Supabase and PostHog credentials.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+3. **Start development server**:
+   ```bash
+   bun run dev
+   ```
+
+4. **Build for production**:
+   ```bash
+   bun run build
+   ```
+
+## Available Scripts
+
+- `bun run dev` - Start development server
+- `bun run build` - Build for production
+- `bun run preview` - Preview production build
+- `bun run lint` - Run BiomeJS linter
+- `bun run lint:fix` - Fix linting issues
+- `bun run format` - Format code with BiomeJS
+- `bun run check` - Run all checks (lint + format)
+
+## Environment Variables
+
+Create a `.env` file with the following variables:
+
+```env
+# Supabase Configuration
+PUBLIC_SUPABASE_URL=your_supabase_project_url
+PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+
+# PostHog Analytics
+PUBLIC_POSTHOG_KEY=your_posthog_project_key
+PUBLIC_POSTHOG_HOST=https://app.posthog.com
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Features
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- ✅ Astro with Svelte 5 integration
+- ✅ Tailwind CSS with custom design system
+- ✅ BiomeJS for linting and formatting
+- ✅ Supabase client configuration
+- ✅ PostHog analytics integration
+- ✅ TypeScript support
+- ✅ Responsive design utilities
+- ✅ Performance optimized build
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Next Steps
 
-## 🧞 Commands
+This foundation is ready for implementing the DomainShield landing page components:
 
-All commands are run from the root of the project, from a terminal:
+1. Hero section with email capture
+2. Feature showcase (Bento grid)
+3. Social proof and testimonials
+4. Pricing section
+5. FAQ section
+6. Interactive domain checker
+7. Guided onboarding flow
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+All the necessary utilities and configurations are in place to support these features.

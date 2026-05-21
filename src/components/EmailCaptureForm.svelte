@@ -169,8 +169,12 @@
     
     <!-- Email Input with Validation -->
     <div class="relative">
+      <label for="{source}-email" class="block text-sm font-medium text-gray-700 mb-1">
+        Email Address <span class="text-red-500">*</span>
+      </label>
       <div class="relative">
         <input
+          id="{source}-email"
           type="email"
           bind:value={email}
           on:input={handleEmailInput}

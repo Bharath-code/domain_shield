@@ -1,32 +1,32 @@
 <script>
-  import { onMount } from 'svelte';
-  
-  let mobileMenuOpen = false;
-  let scrolled = false;
+import { onMount } from 'svelte';
 
-  onMount(() => {
-    const handleScroll = () => {
-      scrolled = window.scrollY > 10;
-    };
-    
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  });
+let mobileMenuOpen = false;
+let scrolled = false;
 
-  function toggleMobileMenu() {
-    mobileMenuOpen = !mobileMenuOpen;
-  }
+onMount(() => {
+  const handleScroll = () => {
+    scrolled = window.scrollY > 10;
+  };
 
-  function closeMobileMenu() {
-    mobileMenuOpen = false;
-  }
+  window.addEventListener('scroll', handleScroll);
+  return () => window.removeEventListener('scroll', handleScroll);
+});
 
-  const navigationLinks = [
-    { label: 'How It Works', href: '#how-it-works' },
-    { label: 'Pricing', href: '#pricing' },
-    { label: 'Success Stories', href: '#success-stories' },
-    { label: 'Questions', href: '#questions' }
-  ];
+function toggleMobileMenu() {
+  mobileMenuOpen = !mobileMenuOpen;
+}
+
+function closeMobileMenu() {
+  mobileMenuOpen = false;
+}
+
+const navigationLinks = [
+  { label: 'How It Works', href: '#how-it-works' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'Success Stories', href: '#success-stories' },
+  { label: 'Questions', href: '#questions' },
+];
 </script>
 
 <!-- Desktop Navigation -->
@@ -35,7 +35,7 @@
     <div class="flex items-center justify-between h-20">
       <!-- Logo -->
       <div class="flex items-center">
-        <a href="/" class="flex items-center space-x-2 group" aria-label="DomainShield Home">
+        <a href="/" class="flex items-center space-x-2 group focus-visible:ring-2 focus-visible:ring-primary-500 focus:outline-none rounded-sm" aria-label="DomainShield Home">
           <!-- Shield Icon SVG -->
           <svg 
             width="32" 
@@ -69,10 +69,10 @@
         {#each navigationLinks as link}
           <a 
             href={link.href}
-            class="text-gray-700 hover:text-primary-600 font-medium transition-colors duration-200 relative group"
+            class="text-gray-700 hover:text-primary-600 font-medium transition-colors duration-200 relative group focus-visible:ring-2 focus-visible:ring-primary-500 focus:outline-none rounded-sm"
           >
             {link.label}
-            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-600 transition-all duration-200 group-hover:w-full"></span>
+            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-600 transition-all duration-200 group-hover:w-full group-focus-visible:w-full"></span>
           </a>
         {/each}
       </div>
@@ -128,7 +128,7 @@
       {#each navigationLinks as link}
         <a
           href={link.href}
-          class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 transition-colors duration-200 min-h-[44px] flex items-center"
+          class="block px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 transition-colors duration-200 min-h-[44px] flex items-center focus-visible:ring-2 focus-visible:ring-primary-500 focus:outline-none"
           onclick={closeMobileMenu}
         >
           {link.label}

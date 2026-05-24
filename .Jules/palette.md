@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessibility for input without labels
+**Learning:** Adding a visually hidden `<label class="sr-only">` along with correctly associating it via the `id` attribute is necessary when a visible label is undesirable, as this allows screen readers to announce the field's purpose appropriately.
+**Action:** Always add an associated label (visually hidden if needed) instead of relying solely on `placeholder` attributes.

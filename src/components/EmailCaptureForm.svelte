@@ -170,12 +170,17 @@
     <!-- Email Input with Validation -->
     <div class="relative">
       <div class="relative">
+        <label for={`email-${source}`} class="sr-only">
+          Email address
+        </label>
         <input
+          id={`email-${source}`}
           type="email"
           bind:value={email}
           on:input={handleEmailInput}
           data-source={source}
           placeholder={placeholder}
+          autocomplete="email"
           disabled={loading || success}
           class="w-full px-4 py-3 text-lg border-2 rounded-lg transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-primary-200 disabled:opacity-50 disabled:cursor-not-allowed
             {error ? 'border-red-300 focus:border-red-500' : success ? 'border-green-300 focus:border-green-500' : 'border-gray-300 focus:border-primary-500'}

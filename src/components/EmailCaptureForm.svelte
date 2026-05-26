@@ -168,9 +168,13 @@
   <form on:submit={handleSubmit} class="space-y-4">
     
     <!-- Email Input with Validation -->
-    <div class="relative">
-      <div class="relative">
+    <div class="relative flex flex-col items-start">
+      <label for="email-input-{source}" class="text-sm font-medium text-gray-700 mb-1 ml-1">
+        Email address <span class="text-red-500">*</span>
+      </label>
+      <div class="relative w-full">
         <input
+          id="email-input-{source}"
           type="email"
           bind:value={email}
           on:input={handleEmailInput}

@@ -24,7 +24,13 @@
       "trailingCommas": "es5"
     }
   },
+  "css": {
+    "parser": {
+      "cssModules": true
+    }
+  },
   "files": {
-    "includes": ["src/**/*", "*.js", "*.ts", "*.json"]
+    "includes": ["src/**/*", "*.js", "*.ts", "*.json"],
+    "ignore": ["src/styles/global.css"]
   }
 }

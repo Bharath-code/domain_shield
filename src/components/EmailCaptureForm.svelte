@@ -169,8 +169,10 @@
     
     <!-- Email Input with Validation -->
     <div class="relative">
+      <label for="email-capture-{source}" class="sr-only">Email address</label>
       <div class="relative">
         <input
+          id="email-capture-{source}"
           type="email"
           bind:value={email}
           on:input={handleEmailInput}

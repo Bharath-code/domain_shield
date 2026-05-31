@@ -1,32 +1,32 @@
 <script>
-  import { onMount } from 'svelte';
-  
-  let mobileMenuOpen = false;
-  let scrolled = false;
+import { onMount } from 'svelte';
 
-  onMount(() => {
-    const handleScroll = () => {
-      scrolled = window.scrollY > 10;
-    };
-    
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  });
+let mobileMenuOpen = false;
+let scrolled = false;
 
-  function toggleMobileMenu() {
-    mobileMenuOpen = !mobileMenuOpen;
-  }
+onMount(() => {
+  const handleScroll = () => {
+    scrolled = window.scrollY > 10;
+  };
 
-  function closeMobileMenu() {
-    mobileMenuOpen = false;
-  }
+  window.addEventListener('scroll', handleScroll);
+  return () => window.removeEventListener('scroll', handleScroll);
+});
 
-  const navigationLinks = [
-    { label: 'How It Works', href: '#how-it-works' },
-    { label: 'Pricing', href: '#pricing' },
-    { label: 'Success Stories', href: '#success-stories' },
-    { label: 'Questions', href: '#questions' }
-  ];
+function toggleMobileMenu() {
+  mobileMenuOpen = !mobileMenuOpen;
+}
+
+function closeMobileMenu() {
+  mobileMenuOpen = false;
+}
+
+const navigationLinks = [
+  { label: 'How It Works', href: '#how-it-works' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'Success Stories', href: '#success-stories' },
+  { label: 'Questions', href: '#questions' },
+];
 </script>
 
 <!-- Desktop Navigation -->
@@ -69,7 +69,7 @@
         {#each navigationLinks as link}
           <a 
             href={link.href}
-            class="text-gray-700 hover:text-primary-600 font-medium transition-colors duration-200 relative group"
+            class="text-gray-700 hover:text-primary-600 font-medium transition-colors duration-200 relative group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-600 focus-visible:ring-offset-4 rounded-sm"
           >
             {link.label}
             <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary-600 transition-all duration-200 group-hover:w-full"></span>
@@ -123,6 +123,7 @@
   <div 
     class="md:hidden transition-all duration-300 ease-in-out {mobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0 overflow-hidden'}"
     id="mobile-menu"
+    inert={!mobileMenuOpen}
   >
     <div class="px-2 pt-2 pb-3 space-y-1 bg-white/95 backdrop-blur-md shadow-lg">
       {#each navigationLinks as link}

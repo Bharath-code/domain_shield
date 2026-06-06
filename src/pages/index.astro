@@ -14,10 +14,16 @@ import HeroSection from '../components/HeroSection.svelte';
 		<meta name="description" content="Never lose a domain again. 24/7 monitoring and alerts for domain expiry protection." />
 	</head>
 	<body class="bg-gray-50">
+		<a
+			href="#main-content"
+			class="absolute -translate-y-[150%] focus:translate-y-0 z-[60] bg-primary-600 text-white px-4 py-2 m-2 rounded-md focus:outline-none focus:ring-4 focus:ring-primary-200 transition-transform"
+		>
+			Skip to main content
+		</a>
 		<Navigation client:load />
 		
 		<!-- Main content with proper spacing for fixed navigation -->
-		<main>
+		<main id="main-content" tabindex="-1" class="focus:outline-none">
 			<!-- Hero Section -->
 			<HeroSection client:load />
 			

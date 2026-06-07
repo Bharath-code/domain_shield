@@ -1,167 +1,167 @@
 <script>
-  import { createEventDispatcher } from 'svelte';
-  import { validateEmailRealtime, getEmailSuggestions } from '../utils/validation';
-  import { captureEmail } from '../utils/supabase';
-  import { trackEvent } from '../utils/posthog';
-  
-  // Props
-  export let placeholder = 'Enter your email';
-  export let ctaText = 'Get Protected';
-  export let microcopy = 'Takes 30 seconds • No credit card required';
-  export let source = 'hero';
-  export let onSuccess = null;
-  export let onError = null;
-  
-  // Component state
-  let email = '';
-  let loading = false;
-  let success = false;
-  let error = '';
-  let suggestions = [];
-  let showSuggestions = false;
-  let validationTimeout;
-  
-  // Create event dispatcher
-  const dispatch = createEventDispatcher();
-  
-  // Real-time email validation with debouncing
-  function validateEmail() {
-    clearTimeout(validationTimeout);
-    
-    if (!email.trim()) {
-      error = '';
-      suggestions = [];
-      showSuggestions = false;
-      return;
-    }
-    
-    validationTimeout = setTimeout(() => {
-      const validation = validateEmailRealtime(email);
-      
-      if (!validation.isValid && email.length > 3) {
-        error = validation.errors[0]?.message || 'Invalid email';
-        suggestions = validation.suggestions || [];
-        showSuggestions = suggestions.length > 0;
-      } else {
-        error = '';
-        suggestions = [];
-        showSuggestions = false;
-      }
-    }, 300);
-  }
-  
-  // Handle email input changes
-  function handleEmailInput(event) {
-    email = event.target.value;
-    success = false; // Reset success state when user types
-    validateEmail();
-  }
-  
-  // Apply suggestion
-  function applySuggestion(suggestion) {
-    email = suggestion;
+import { createEventDispatcher } from 'svelte';
+import { validateEmailRealtime, getEmailSuggestions } from '../utils/validation';
+import { captureEmail } from '../utils/supabase';
+import { trackEvent } from '../utils/posthog';
+
+// Props
+export let placeholder = 'Enter your email';
+export let ctaText = 'Get Protected';
+export let microcopy = 'Takes 30 seconds • No credit card required';
+export let source = 'hero';
+export let onSuccess = null;
+export let onError = null;
+
+// Component state
+let email = '';
+let loading = false;
+let success = false;
+let error = '';
+let suggestions = [];
+let showSuggestions = false;
+let validationTimeout;
+
+// Create event dispatcher
+const dispatch = createEventDispatcher();
+
+// Real-time email validation with debouncing
+function validateEmail() {
+  clearTimeout(validationTimeout);
+
+  if (!email.trim()) {
     error = '';
     suggestions = [];
     showSuggestions = false;
-    
-    // Focus back on input for better UX
-    const input = document.querySelector(`input[data-source="${source}"]`);
-    if (input) input.focus();
+    return;
   }
-  
-  // Handle form submission
-  async function handleSubmit(event) {
-    event.preventDefault();
-    
-    if (loading || success) return;
-    
-    // Final validation
+
+  validationTimeout = setTimeout(() => {
     const validation = validateEmailRealtime(email);
-    if (!validation.isValid) {
-      error = validation.errors[0]?.message || 'Please enter a valid email';
-      return;
+
+    if (!validation.isValid && email.length > 3) {
+      error = validation.errors[0]?.message || 'Invalid email';
+      suggestions = validation.suggestions || [];
+      showSuggestions = suggestions.length > 0;
+    } else {
+      error = '';
+      suggestions = [];
+      showSuggestions = false;
     }
-    
-    loading = true;
-    error = '';
-    
-    try {
-      // Track form submission attempt
-      trackEvent('ds_email_capture_attempt', {
-        source,
-        email_domain: email.split('@')[1]
-      });
-      
-      const result = await captureEmail(email, source);
-      
-      if (result.error) {
-        if (result.error.code === 'EMAIL_EXISTS') {
-          error = "You're already on the list! Check your email.";
-          success = true; // Show success state even for existing emails
-        } else {
-          error = result.error.message || 'Something went wrong. Please try again.';
-        }
-        
-        // Track error
-        trackEvent('ds_email_capture_error', {
-          source,
-          error_code: result.error.code,
-          error_message: result.error.message
-        });
-        
-        if (onError) {
-          onError(new Error(result.error.message));
-        }
+  }, 300);
+}
+
+// Handle email input changes
+function handleEmailInput(event) {
+  email = event.target.value;
+  success = false; // Reset success state when user types
+  validateEmail();
+}
+
+// Apply suggestion
+function applySuggestion(suggestion) {
+  email = suggestion;
+  error = '';
+  suggestions = [];
+  showSuggestions = false;
+
+  // Focus back on input for better UX
+  const input = document.querySelector(`input[data-source="${source}"]`);
+  if (input) input.focus();
+}
+
+// Handle form submission
+async function handleSubmit(event) {
+  event.preventDefault();
+
+  if (loading || success) return;
+
+  // Final validation
+  const validation = validateEmailRealtime(email);
+  if (!validation.isValid) {
+    error = validation.errors[0]?.message || 'Please enter a valid email';
+    return;
+  }
+
+  loading = true;
+  error = '';
+
+  try {
+    // Track form submission attempt
+    trackEvent('ds_email_capture_attempt', {
+      source,
+      email_domain: email.split('@')[1],
+    });
+
+    const result = await captureEmail(email, source);
+
+    if (result.error) {
+      if (result.error.code === 'EMAIL_EXISTS') {
+        error = "You're already on the list! Check your email.";
+        success = true; // Show success state even for existing emails
       } else {
-        // Success!
-        success = true;
-        error = '';
-        
-        // Track successful capture
-        trackEvent('ds_email_capture_submit', {
-          source,
-          valid: true,
-          email_domain: email.split('@')[1]
-        });
-        
-        // Call success callback
-        if (onSuccess && result.data) {
-          onSuccess(result.data);
-        }
-        
-        // Dispatch success event
-        dispatch('success', { contact: result.data });
-        
-        // Clear form after delay
-        setTimeout(() => {
-          email = '';
-          success = false;
-        }, 5000);
+        error = result.error.message || 'Something went wrong. Please try again.';
       }
-    } catch (err) {
-      error = 'Network error. Please check your connection and try again.';
-      
+
+      // Track error
       trackEvent('ds_email_capture_error', {
         source,
-        error_code: 'NETWORK_ERROR',
-        error_message: err.message
+        error_code: result.error.code,
+        error_message: result.error.message,
       });
-      
+
       if (onError) {
-        onError(err);
+        onError(new Error(result.error.message));
       }
-    } finally {
-      loading = false;
+    } else {
+      // Success!
+      success = true;
+      error = '';
+
+      // Track successful capture
+      trackEvent('ds_email_capture_submit', {
+        source,
+        valid: true,
+        email_domain: email.split('@')[1],
+      });
+
+      // Call success callback
+      if (onSuccess && result.data) {
+        onSuccess(result.data);
+      }
+
+      // Dispatch success event
+      dispatch('success', { contact: result.data });
+
+      // Clear form after delay
+      setTimeout(() => {
+        email = '';
+        success = false;
+      }, 5000);
     }
-  }
-  
-  // Handle Enter key in suggestions
-  function handleSuggestionKeydown(event, suggestion) {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      applySuggestion(suggestion);
+  } catch (err) {
+    error = 'Network error. Please check your connection and try again.';
+
+    trackEvent('ds_email_capture_error', {
+      source,
+      error_code: 'NETWORK_ERROR',
+      error_message: err.message,
+    });
+
+    if (onError) {
+      onError(err);
     }
+  } finally {
+    loading = false;
   }
+}
+
+// Handle Enter key in suggestions
+function handleSuggestionKeydown(event, suggestion) {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    applySuggestion(suggestion);
+  }
+}
 </script>
 
 <div class="w-full max-w-md mx-auto">
@@ -170,7 +170,9 @@
     <!-- Email Input with Validation -->
     <div class="relative">
       <div class="relative">
+        <label for="email-{source}" class="sr-only">Email address</label>
         <input
+          id="email-{source}"
           type="email"
           bind:value={email}
           on:input={handleEmailInput}

@@ -1,0 +1,3 @@
+## 2024-03-01 - DOM Focus and Form Labels with Multiple Instances
+**Learning:** Using generic data attributes like `data-source="hero"` for DOM querying causes broken focus management when multiple instances of the component render simultaneously (e.g., hidden desktop/mobile instances). This also reveals a missing explicit label issue.
+**Action:** Always generate unique component IDs using `crypto.randomUUID()` or a unique counter to link explicitly hidden labels `<label class="sr-only">` to inputs, and use `document.getElementById` for exact focus management.

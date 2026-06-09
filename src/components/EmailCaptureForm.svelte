@@ -12,6 +12,9 @@
   export let onSuccess = null;
   export let onError = null;
   
+  // Unique ID for form accessibility and focus management
+  const inputId = `email-input-${Math.random().toString(36).substring(2, 9)}`;
+
   // Component state
   let email = '';
   let loading = false;
@@ -65,7 +68,7 @@
     showSuggestions = false;
     
     // Focus back on input for better UX
-    const input = document.querySelector(`input[data-source="${source}"]`);
+    const input = document.getElementById(inputId);
     if (input) input.focus();
   }
   
@@ -170,7 +173,9 @@
     <!-- Email Input with Validation -->
     <div class="relative">
       <div class="relative">
+        <label for={inputId} class="sr-only">Email address</label>
         <input
+          id={inputId}
           type="email"
           bind:value={email}
           on:input={handleEmailInput}

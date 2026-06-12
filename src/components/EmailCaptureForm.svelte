@@ -9,6 +9,7 @@
   export let ctaText = 'Get Protected';
   export let microcopy = 'Takes 30 seconds • No credit card required';
   export let source = 'hero';
+  export let id = source;
   export let onSuccess = null;
   export let onError = null;
   
@@ -65,7 +66,7 @@
     showSuggestions = false;
     
     // Focus back on input for better UX
-    const input = document.querySelector(`input[data-source="${source}"]`);
+    const input = document.getElementById(`${id}-email-input`);
     if (input) input.focus();
   }
   
@@ -170,17 +171,18 @@
     <!-- Email Input with Validation -->
     <div class="relative">
       <div class="relative">
+        <label for="{id}-email-input" class="sr-only">{placeholder || 'Email address'}</label>
         <input
+          id="{id}-email-input"
           type="email"
           bind:value={email}
           on:input={handleEmailInput}
-          data-source={source}
           placeholder={placeholder}
           disabled={loading || success}
           class="w-full px-4 py-3 text-lg border-2 rounded-lg transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-primary-200 disabled:opacity-50 disabled:cursor-not-allowed
             {error ? 'border-red-300 focus:border-red-500' : success ? 'border-green-300 focus:border-green-500' : 'border-gray-300 focus:border-primary-500'}
             {success ? 'bg-green-50' : 'bg-white'}"
-          aria-describedby={error ? `${source}-error` : success ? `${source}-success` : `${source}-help`}
+          aria-describedby={error ? `${id}-error` : success ? `${id}-success` : `${id}-help`}
           aria-invalid={error ? 'true' : 'false'}
           required
         />
@@ -230,7 +232,7 @@
       type="submit"
       disabled={loading || success || !!error}
       class="w-full bg-primary-600 hover:bg-primary-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-primary-200 transform hover:scale-[1.02] active:scale-[0.98]"
-      aria-describedby={`${source}-button-help`}
+      aria-describedby={`${id}-button-help`}
     >
       {#if loading}
         <span class="flex items-center justify-center">
@@ -254,14 +256,14 @@
     
     <!-- Microcopy -->
     {#if microcopy && !success}
-      <p id="{source}-help" class="text-sm text-gray-600 text-center">
+      <p id="{id}-help" class="text-sm text-gray-600 text-center">
         {microcopy}
       </p>
     {/if}
     
     <!-- Error Message -->
     {#if error}
-      <div id="{source}-error" class="flex items-start space-x-2 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg p-3" role="alert">
+      <div id="{id}-error" class="flex items-start space-x-2 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg p-3" role="alert">
         <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
           <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
         </svg>
@@ -271,7 +273,7 @@
     
     <!-- Success Message -->
     {#if success}
-      <div id="{source}-success" class="flex items-start space-x-2 text-sm text-green-600 bg-green-50 border border-green-200 rounded-lg p-3" role="status">
+      <div id="{id}-success" class="flex items-start space-x-2 text-sm text-green-600 bg-green-50 border border-green-200 rounded-lg p-3" role="status">
         <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
           <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
         </svg>

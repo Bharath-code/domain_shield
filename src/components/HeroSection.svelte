@@ -109,6 +109,7 @@
         <!-- Desktop Email Form -->
         <div class="hidden lg:block">
           <EmailCaptureForm 
+            id="hero-desktop"
             source="hero"
             placeholder="Enter your email to get protected"
             ctaText="Shield My Domains Now"
@@ -187,6 +188,7 @@
     <!-- Mobile Email Form -->
     <div class="lg:hidden mt-12">
       <EmailCaptureForm 
+        id="hero-mobile"
         source="hero"
         placeholder="Enter your email to get protected"
         ctaText="Shield My Domains Now"

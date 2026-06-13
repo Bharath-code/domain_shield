@@ -1,167 +1,168 @@
 <script>
-  import { createEventDispatcher } from 'svelte';
-  import { validateEmailRealtime, getEmailSuggestions } from '../utils/validation';
-  import { captureEmail } from '../utils/supabase';
-  import { trackEvent } from '../utils/posthog';
-  
-  // Props
-  export let placeholder = 'Enter your email';
-  export let ctaText = 'Get Protected';
-  export let microcopy = 'Takes 30 seconds • No credit card required';
-  export let source = 'hero';
-  export let onSuccess = null;
-  export let onError = null;
-  
-  // Component state
-  let email = '';
-  let loading = false;
-  let success = false;
-  let error = '';
-  let suggestions = [];
-  let showSuggestions = false;
-  let validationTimeout;
-  
-  // Create event dispatcher
-  const dispatch = createEventDispatcher();
-  
-  // Real-time email validation with debouncing
-  function validateEmail() {
-    clearTimeout(validationTimeout);
-    
-    if (!email.trim()) {
-      error = '';
-      suggestions = [];
-      showSuggestions = false;
-      return;
-    }
-    
-    validationTimeout = setTimeout(() => {
-      const validation = validateEmailRealtime(email);
-      
-      if (!validation.isValid && email.length > 3) {
-        error = validation.errors[0]?.message || 'Invalid email';
-        suggestions = validation.suggestions || [];
-        showSuggestions = suggestions.length > 0;
-      } else {
-        error = '';
-        suggestions = [];
-        showSuggestions = false;
-      }
-    }, 300);
-  }
-  
-  // Handle email input changes
-  function handleEmailInput(event) {
-    email = event.target.value;
-    success = false; // Reset success state when user types
-    validateEmail();
-  }
-  
-  // Apply suggestion
-  function applySuggestion(suggestion) {
-    email = suggestion;
+import { createEventDispatcher } from 'svelte';
+import { validateEmailRealtime, getEmailSuggestions } from '../utils/validation';
+import { captureEmail } from '../utils/supabase';
+import { trackEvent } from '../utils/posthog';
+
+// Props
+export let placeholder = 'Enter your email';
+export let ctaText = 'Get Protected';
+export let microcopy = 'Takes 30 seconds • No credit card required';
+export let source = 'hero';
+export let id = source;
+export let onSuccess = null;
+export let onError = null;
+
+// Component state
+let email = '';
+let loading = false;
+let success = false;
+let error = '';
+let suggestions = [];
+let showSuggestions = false;
+let validationTimeout;
+
+// Create event dispatcher
+const dispatch = createEventDispatcher();
+
+// Real-time email validation with debouncing
+function validateEmail() {
+  clearTimeout(validationTimeout);
+
+  if (!email.trim()) {
     error = '';
     suggestions = [];
     showSuggestions = false;
-    
-    // Focus back on input for better UX
-    const input = document.querySelector(`input[data-source="${source}"]`);
-    if (input) input.focus();
+    return;
   }
-  
-  // Handle form submission
-  async function handleSubmit(event) {
-    event.preventDefault();
-    
-    if (loading || success) return;
-    
-    // Final validation
+
+  validationTimeout = setTimeout(() => {
     const validation = validateEmailRealtime(email);
-    if (!validation.isValid) {
-      error = validation.errors[0]?.message || 'Please enter a valid email';
-      return;
+
+    if (!validation.isValid && email.length > 3) {
+      error = validation.errors[0]?.message || 'Invalid email';
+      suggestions = validation.suggestions || [];
+      showSuggestions = suggestions.length > 0;
+    } else {
+      error = '';
+      suggestions = [];
+      showSuggestions = false;
     }
-    
-    loading = true;
-    error = '';
-    
-    try {
-      // Track form submission attempt
-      trackEvent('ds_email_capture_attempt', {
-        source,
-        email_domain: email.split('@')[1]
-      });
-      
-      const result = await captureEmail(email, source);
-      
-      if (result.error) {
-        if (result.error.code === 'EMAIL_EXISTS') {
-          error = "You're already on the list! Check your email.";
-          success = true; // Show success state even for existing emails
-        } else {
-          error = result.error.message || 'Something went wrong. Please try again.';
-        }
-        
-        // Track error
-        trackEvent('ds_email_capture_error', {
-          source,
-          error_code: result.error.code,
-          error_message: result.error.message
-        });
-        
-        if (onError) {
-          onError(new Error(result.error.message));
-        }
+  }, 300);
+}
+
+// Handle email input changes
+function handleEmailInput(event) {
+  email = event.target.value;
+  success = false; // Reset success state when user types
+  validateEmail();
+}
+
+// Apply suggestion
+function applySuggestion(suggestion) {
+  email = suggestion;
+  error = '';
+  suggestions = [];
+  showSuggestions = false;
+
+  // Focus back on input for better UX
+  const input = document.getElementById(`email-${id}`);
+  if (input) input.focus();
+}
+
+// Handle form submission
+async function handleSubmit(event) {
+  event.preventDefault();
+
+  if (loading || success) return;
+
+  // Final validation
+  const validation = validateEmailRealtime(email);
+  if (!validation.isValid) {
+    error = validation.errors[0]?.message || 'Please enter a valid email';
+    return;
+  }
+
+  loading = true;
+  error = '';
+
+  try {
+    // Track form submission attempt
+    trackEvent('ds_email_capture_attempt', {
+      source,
+      email_domain: email.split('@')[1],
+    });
+
+    const result = await captureEmail(email, source);
+
+    if (result.error) {
+      if (result.error.code === 'EMAIL_EXISTS') {
+        error = "You're already on the list! Check your email.";
+        success = true; // Show success state even for existing emails
       } else {
-        // Success!
-        success = true;
-        error = '';
-        
-        // Track successful capture
-        trackEvent('ds_email_capture_submit', {
-          source,
-          valid: true,
-          email_domain: email.split('@')[1]
-        });
-        
-        // Call success callback
-        if (onSuccess && result.data) {
-          onSuccess(result.data);
-        }
-        
-        // Dispatch success event
-        dispatch('success', { contact: result.data });
-        
-        // Clear form after delay
-        setTimeout(() => {
-          email = '';
-          success = false;
-        }, 5000);
+        error = result.error.message || 'Something went wrong. Please try again.';
       }
-    } catch (err) {
-      error = 'Network error. Please check your connection and try again.';
-      
+
+      // Track error
       trackEvent('ds_email_capture_error', {
         source,
-        error_code: 'NETWORK_ERROR',
-        error_message: err.message
+        error_code: result.error.code,
+        error_message: result.error.message,
       });
-      
+
       if (onError) {
-        onError(err);
+        onError(new Error(result.error.message));
       }
-    } finally {
-      loading = false;
+    } else {
+      // Success!
+      success = true;
+      error = '';
+
+      // Track successful capture
+      trackEvent('ds_email_capture_submit', {
+        source,
+        valid: true,
+        email_domain: email.split('@')[1],
+      });
+
+      // Call success callback
+      if (onSuccess && result.data) {
+        onSuccess(result.data);
+      }
+
+      // Dispatch success event
+      dispatch('success', { contact: result.data });
+
+      // Clear form after delay
+      setTimeout(() => {
+        email = '';
+        success = false;
+      }, 5000);
     }
-  }
-  
-  // Handle Enter key in suggestions
-  function handleSuggestionKeydown(event, suggestion) {
-    if (event.key === 'Enter' || event.key === ' ') {
-      event.preventDefault();
-      applySuggestion(suggestion);
+  } catch (err) {
+    error = 'Network error. Please check your connection and try again.';
+
+    trackEvent('ds_email_capture_error', {
+      source,
+      error_code: 'NETWORK_ERROR',
+      error_message: err.message,
+    });
+
+    if (onError) {
+      onError(err);
     }
+  } finally {
+    loading = false;
   }
+}
+
+// Handle Enter key in suggestions
+function handleSuggestionKeydown(event, suggestion) {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    applySuggestion(suggestion);
+  }
+}
 </script>
 
 <div class="w-full max-w-md mx-auto">
@@ -170,7 +171,9 @@
     <!-- Email Input with Validation -->
     <div class="relative">
       <div class="relative">
+        <label for="email-{id}" class="sr-only">Email address</label>
         <input
+          id="email-{id}"
           type="email"
           bind:value={email}
           on:input={handleEmailInput}
@@ -180,7 +183,7 @@
           class="w-full px-4 py-3 text-lg border-2 rounded-lg transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-primary-200 disabled:opacity-50 disabled:cursor-not-allowed
             {error ? 'border-red-300 focus:border-red-500' : success ? 'border-green-300 focus:border-green-500' : 'border-gray-300 focus:border-primary-500'}
             {success ? 'bg-green-50' : 'bg-white'}"
-          aria-describedby={error ? `${source}-error` : success ? `${source}-success` : `${source}-help`}
+          aria-describedby={error ? `${id}-error` : success ? `${id}-success` : `${id}-help`}
           aria-invalid={error ? 'true' : 'false'}
           required
         />
@@ -230,7 +233,7 @@
       type="submit"
       disabled={loading || success || !!error}
       class="w-full bg-primary-600 hover:bg-primary-700 disabled:bg-gray-400 disabled:cursor-not-allowed text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-primary-200 transform hover:scale-[1.02] active:scale-[0.98]"
-      aria-describedby={`${source}-button-help`}
+      aria-describedby={`${id}-button-help`}
     >
       {#if loading}
         <span class="flex items-center justify-center">
@@ -254,14 +257,14 @@
     
     <!-- Microcopy -->
     {#if microcopy && !success}
-      <p id="{source}-help" class="text-sm text-gray-600 text-center">
+      <p id="{id}-help" class="text-sm text-gray-600 text-center">
         {microcopy}
       </p>
     {/if}
     
     <!-- Error Message -->
     {#if error}
-      <div id="{source}-error" class="flex items-start space-x-2 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg p-3" role="alert">
+      <div id="{id}-error" class="flex items-start space-x-2 text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg p-3" role="alert">
         <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
           <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
         </svg>
@@ -271,7 +274,7 @@
     
     <!-- Success Message -->
     {#if success}
-      <div id="{source}-success" class="flex items-start space-x-2 text-sm text-green-600 bg-green-50 border border-green-200 rounded-lg p-3" role="status">
+      <div id="{id}-success" class="flex items-start space-x-2 text-sm text-green-600 bg-green-50 border border-green-200 rounded-lg p-3" role="status">
         <svg class="w-4 h-4 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
           <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
         </svg>

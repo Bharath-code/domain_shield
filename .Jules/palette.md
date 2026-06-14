@@ -1,0 +1,3 @@
+## 2024-03-24 - Deterministic IDs for Form Accessibility
+**Learning:** For components instantiated multiple times (like email captures), relying on `placeholder` attributes or generic data-attributes for input targeting is bad for both accessibility and UX. Form labels must be explicitly linked, and using random IDs causes server/client hydration mismatches.
+**Action:** Always use deterministic props (e.g., `source` or `id` prop) to generate unique `id` and `for` attributes for inputs and their `<label>`s. Use `document.getElementById` to target these elements to prevent focus jumping when the component is used multiple times on a page. If a visual label isn't desired, use `.sr-only` to visually hide it.

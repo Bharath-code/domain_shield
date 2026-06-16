@@ -1,57 +1,57 @@
 <script>
-  import EmailCaptureForm from './EmailCaptureForm.svelte';
-  import { trackEvent } from '../utils/posthog';
-  
-  // Trust badges data
-  const trustBadges = [
-    {
-      icon: 'ssl',
-      label: 'SSL',
-      description: 'Bank-level encryption'
-    },
-    {
-      icon: 'soc2',
-      label: 'SOC2',
-      description: 'Security compliance'
-    },
-    {
-      icon: 'gdpr',
-      label: 'GDPR',
-      description: 'Privacy compliant'
-    },
-    {
-      icon: 'guarantee',
-      label: '30-Day Guarantee',
-      description: 'Money-back promise'
-    }
-  ];
+import { trackEvent } from '../utils/posthog';
+import EmailCaptureForm from './EmailCaptureForm.svelte';
 
-  // Track hero view on mount
-  import { onMount } from 'svelte';
-  
-  onMount(() => {
-    trackEvent('ds_landing_view', {
-      section: 'hero',
-      utm_source: new URLSearchParams(window.location.search).get('utm_source'),
-      referrer: document.referrer
-    });
+// Trust badges data
+const trustBadges = [
+  {
+    icon: 'ssl',
+    label: 'SSL',
+    description: 'Bank-level encryption',
+  },
+  {
+    icon: 'soc2',
+    label: 'SOC2',
+    description: 'Security compliance',
+  },
+  {
+    icon: 'gdpr',
+    label: 'GDPR',
+    description: 'Privacy compliant',
+  },
+  {
+    icon: 'guarantee',
+    label: '30-Day Guarantee',
+    description: 'Money-back promise',
+  },
+];
+
+// Track hero view on mount
+import { onMount } from 'svelte';
+
+onMount(() => {
+  trackEvent('ds_landing_view', {
+    section: 'hero',
+    utm_source: new URLSearchParams(window.location.search).get('utm_source'),
+    referrer: document.referrer,
   });
+});
 
-  function handleEmailSuccess(contact) {
-    trackEvent('ds_email_capture_submit', {
-      source: 'hero',
-      valid: true,
-      email_domain: contact.email.split('@')[1]
-    });
-  }
+function handleEmailSuccess(contact) {
+  trackEvent('ds_email_capture_submit', {
+    source: 'hero',
+    valid: true,
+    email_domain: contact.email.split('@')[1],
+  });
+}
 
-  function handleEmailError(error) {
-    trackEvent('ds_email_capture_submit', {
-      source: 'hero',
-      valid: false,
-      error: error.message
-    });
-  }
+function handleEmailError(error) {
+  trackEvent('ds_email_capture_submit', {
+    source: 'hero',
+    valid: false,
+    error: error.message,
+  });
+}
 </script>
 
 <section class="relative bg-gradient-to-br from-blue-50 via-white to-indigo-50 pt-20 pb-16 lg:pt-32 lg:pb-24 overflow-hidden">
@@ -109,7 +109,7 @@
         <!-- Desktop Email Form -->
         <div class="hidden lg:block">
           <EmailCaptureForm 
-            source="hero"
+            source="hero-desktop"
             placeholder="Enter your email to get protected"
             ctaText="Shield My Domains Now"
             microcopy="Takes 30 seconds • No credit card required"
@@ -187,7 +187,7 @@
     <!-- Mobile Email Form -->
     <div class="lg:hidden mt-12">
       <EmailCaptureForm 
-        source="hero"
+        source="hero-mobile"
         placeholder="Enter your email to get protected"
         ctaText="Shield My Domains Now"
         microcopy="Takes 30 seconds • No credit card required"

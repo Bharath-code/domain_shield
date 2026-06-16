@@ -1,0 +1,3 @@
+## 2024-05-17 - Accessible Form Elements and Deterministic IDs for Duplicated Components
+**Learning:** When creating reusable components (like `EmailCaptureForm.svelte`) that may be instantiated multiple times on the same page (e.g., separate desktop and mobile views in a responsive layout), using generic identifiers or omitting explicit `id`/`for` attributes breaks accessibility and causes erratic UI behavior (like focus jumping between the desktop and mobile input fields when applying suggestions).
+**Action:** Always provide explicitly associated `<label>` and `<input>` tags using IDs. When multiple instances of a component are rendered on the same page, ensure unique identifiers are provided via deterministic props (like `source`) so IDs don't collide.

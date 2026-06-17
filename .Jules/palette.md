@@ -1,0 +1,3 @@
+## 2024-06-17 - Svelte Component Form Accessibility
+**Learning:** Screen readers struggle when inputs only rely on a `placeholder` attribute for context. Using `data-` attributes to programmatically focus elements causes brittle behavior, particularly when a component is used multiple times (e.g., both a mobile and desktop instance of the same form).
+**Action:** Always add an explicitly associated `<label>` element. If the visual design does not include a label, use the `.sr-only` class to hide it visually while maintaining screen reader compatibility. Use deterministic IDs combining a base string and a unique prop (like `source`) for the `id`/`for` link and when querying the DOM for focus management.

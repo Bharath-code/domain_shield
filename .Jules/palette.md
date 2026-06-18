@@ -1,0 +1,3 @@
+## 2023-10-27 - Form Accessibility and Hydration Mismatches
+**Learning:** In Svelte/Astro components that may have multiple instances (like email captures in hero vs. mobile view), relying solely on placeholders without explicitly associated labels causes accessibility issues, but using `Math.random()` for label IDs creates server/client hydration mismatches.
+**Action:** Always provide an explicit `<label>` elements tied to inputs with deterministic `id` props (like a `source` prop passed to the component). If visual labels don't fit the design, hide them using Tailwind's `.sr-only` class. Avoid `querySelector` on generic data attributes and utilize `document.getElementById` for reliable targeting.

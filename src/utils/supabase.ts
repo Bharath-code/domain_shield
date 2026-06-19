@@ -5,7 +5,9 @@ const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
 const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
 
 if (!supabaseUrl || !supabaseAnonKey) {
-  console.warn('Missing Supabase environment variables. Some features may not work.');
+  if (import.meta.env.DEV) {
+    console.warn('Missing Supabase environment variables. Some features may not work.');
+  }
   // Use placeholder values for build/development when env vars are missing
   const placeholderUrl = 'https://placeholder.supabase.co';
   const placeholderKey = 'placeholder-key';
@@ -43,7 +45,9 @@ export async function captureEmail(
 
     // Check if Supabase is properly configured
     if (!import.meta.env.PUBLIC_SUPABASE_URL || !import.meta.env.PUBLIC_SUPABASE_ANON_KEY) {
-      console.warn('Supabase not configured, simulating email capture for development');
+      if (import.meta.env.DEV) {
+        console.warn('Supabase not configured, simulating email capture for development');
+      }
       return {
         data: {
           id: 'dev-' + Date.now(),

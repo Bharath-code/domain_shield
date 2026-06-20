@@ -1,32 +1,32 @@
 <script>
-  import { onMount } from 'svelte';
-  
-  let mobileMenuOpen = false;
-  let scrolled = false;
+import { onMount } from 'svelte';
 
-  onMount(() => {
-    const handleScroll = () => {
-      scrolled = window.scrollY > 10;
-    };
-    
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  });
+let mobileMenuOpen = false;
+let scrolled = false;
 
-  function toggleMobileMenu() {
-    mobileMenuOpen = !mobileMenuOpen;
-  }
+onMount(() => {
+  const handleScroll = () => {
+    scrolled = window.scrollY > 10;
+  };
 
-  function closeMobileMenu() {
-    mobileMenuOpen = false;
-  }
+  window.addEventListener('scroll', handleScroll);
+  return () => window.removeEventListener('scroll', handleScroll);
+});
 
-  const navigationLinks = [
-    { label: 'How It Works', href: '#how-it-works' },
-    { label: 'Pricing', href: '#pricing' },
-    { label: 'Success Stories', href: '#success-stories' },
-    { label: 'Questions', href: '#questions' }
-  ];
+function toggleMobileMenu() {
+  mobileMenuOpen = !mobileMenuOpen;
+}
+
+function closeMobileMenu() {
+  mobileMenuOpen = false;
+}
+
+const navigationLinks = [
+  { label: 'How It Works', href: '#how-it-works' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'Success Stories', href: '#success-stories' },
+  { label: 'Questions', href: '#questions' },
+];
 </script>
 
 <!-- Desktop Navigation -->

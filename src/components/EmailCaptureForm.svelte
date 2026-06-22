@@ -65,7 +65,7 @@
     showSuggestions = false;
     
     // Focus back on input for better UX
-    const input = document.querySelector(`input[data-source="${source}"]`);
+    const input = document.getElementById(`${source}-email-input`);
     if (input) input.focus();
   }
   
@@ -170,7 +170,9 @@
     <!-- Email Input with Validation -->
     <div class="relative">
       <div class="relative">
+        <label class="sr-only" for="{source}-email-input">Email address</label>
         <input
+          id="{source}-email-input"
           type="email"
           bind:value={email}
           on:input={handleEmailInput}

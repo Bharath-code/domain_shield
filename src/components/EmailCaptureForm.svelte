@@ -20,6 +20,7 @@
   let suggestions = [];
   let showSuggestions = false;
   let validationTimeout;
+  let inputElement;
   
   // Create event dispatcher
   const dispatch = createEventDispatcher();
@@ -65,8 +66,7 @@
     showSuggestions = false;
     
     // Focus back on input for better UX
-    const input = document.querySelector(`input[data-source="${source}"]`);
-    if (input) input.focus();
+    if (inputElement) inputElement.focus();
   }
   
   // Handle form submission
@@ -169,9 +169,11 @@
     
     <!-- Email Input with Validation -->
     <div class="relative">
-      <div class="relative">
+      <label class="relative block">
+        <span class="sr-only">Email address</span>
         <input
           type="email"
+          bind:this={inputElement}
           bind:value={email}
           on:input={handleEmailInput}
           data-source={source}
@@ -203,7 +205,7 @@
             </svg>
           </div>
         {/if}
-      </div>
+      </label>
       
       <!-- Email Suggestions -->
       {#if showSuggestions && suggestions.length > 0}

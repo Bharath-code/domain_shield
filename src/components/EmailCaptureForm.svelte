@@ -16,6 +16,7 @@
   let email = '';
   let loading = false;
   let success = false;
+  let inputElement;
   let error = '';
   let suggestions = [];
   let showSuggestions = false;
@@ -65,8 +66,7 @@
     showSuggestions = false;
     
     // Focus back on input for better UX
-    const input = document.querySelector(`input[data-source="${source}"]`);
-    if (input) input.focus();
+    if (inputElement) inputElement.focus();
   }
   
   // Handle form submission
@@ -169,8 +169,10 @@
     
     <!-- Email Input with Validation -->
     <div class="relative">
-      <div class="relative">
+      <label class="relative block">
+        <span class="sr-only">Email address</span>
         <input
+          bind:this={inputElement}
           type="email"
           bind:value={email}
           on:input={handleEmailInput}
@@ -203,7 +205,7 @@
             </svg>
           </div>
         {/if}
-      </div>
+      </label>
       
       <!-- Email Suggestions -->
       {#if showSuggestions && suggestions.length > 0}

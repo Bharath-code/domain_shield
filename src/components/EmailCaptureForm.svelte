@@ -13,6 +13,7 @@
   export let onError = null;
   
   // Component state
+  let emailInput;
   let email = '';
   let loading = false;
   let success = false;
@@ -65,8 +66,7 @@
     showSuggestions = false;
     
     // Focus back on input for better UX
-    const input = document.querySelector(`input[data-source="${source}"]`);
-    if (input) input.focus();
+    if (emailInput) emailInput.focus();
   }
   
   // Handle form submission
@@ -170,20 +170,24 @@
     <!-- Email Input with Validation -->
     <div class="relative">
       <div class="relative">
-        <input
-          type="email"
-          bind:value={email}
-          on:input={handleEmailInput}
-          data-source={source}
-          placeholder={placeholder}
-          disabled={loading || success}
-          class="w-full px-4 py-3 text-lg border-2 rounded-lg transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-primary-200 disabled:opacity-50 disabled:cursor-not-allowed
-            {error ? 'border-red-300 focus:border-red-500' : success ? 'border-green-300 focus:border-green-500' : 'border-gray-300 focus:border-primary-500'}
-            {success ? 'bg-green-50' : 'bg-white'}"
-          aria-describedby={error ? `${source}-error` : success ? `${source}-success` : `${source}-help`}
-          aria-invalid={error ? 'true' : 'false'}
-          required
-        />
+        <label>
+          <span class="sr-only">Email address</span>
+          <input
+            type="email"
+            bind:this={emailInput}
+            bind:value={email}
+            on:input={handleEmailInput}
+            data-source={source}
+            placeholder={placeholder}
+            disabled={loading || success}
+            class="w-full px-4 py-3 text-lg border-2 rounded-lg transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-primary-200 disabled:opacity-50 disabled:cursor-not-allowed
+              {error ? 'border-red-300 focus:border-red-500' : success ? 'border-green-300 focus:border-green-500' : 'border-gray-300 focus:border-primary-500'}
+              {success ? 'bg-green-50' : 'bg-white'}"
+            aria-describedby={error ? `${source}-error` : success ? `${source}-success` : `${source}-help`}
+            aria-invalid={error ? 'true' : 'false'}
+            required
+          />
+        </label>
         
         <!-- Success Icon -->
         {#if success}

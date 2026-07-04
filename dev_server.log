@@ -1,0 +1,30 @@
+
+> domainshield-landing@0.0.1 dev /app
+> astro dev
+
+20:34:58 [types] Generated 1ms
+20:34:58 [content] Syncing content
+20:34:58 [content] Synced content
+20:34:58 [vite] Forced re-optimization of dependencies
+
+ astro  v5.18.2 ready in 859 ms
+
+┃ Local    http://localhost:4321/
+┃ Network  use --host to expose
+
+20:34:58 watching for file changes...
+
+ update  ▶ New version of Astro available: 7.0.6
+  Run bun x @astrojs/upgrade to update
+
+8:35:32 PM [vite-plugin-svelte] src/components/Navigation.svelte:167:4 Unused CSS selector "body"
+https://svelte.dev/e/css_unused_selector
+8:35:32 PM [vite-plugin-svelte] src/components/Navigation.svelte:184:4 Unused CSS selector ".hover\:scale-105:hover"
+https://svelte.dev/e/css_unused_selector
+Missing Supabase environment variables. Some features may not work.
+20:35:33 [200] / 813ms
+8:35:34 PM [vite-plugin-svelte] src/components/Navigation.svelte:167:4 Unused CSS selector "body"
+https://svelte.dev/e/css_unused_selector
+8:35:34 PM [vite-plugin-svelte] src/components/Navigation.svelte:184:4 Unused CSS selector ".hover\:scale-105:hover"
+https://svelte.dev/e/css_unused_selector
+20:35:59 [200] / 16ms

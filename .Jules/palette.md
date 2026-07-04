@@ -1,0 +1,3 @@
+## 2024-05-24 - Implicit Form Labels for Multi-instance Components
+**Learning:** When building reusable UI components (like Svelte or Astro components) that may appear multiple times on the same page (e.g., in a hero section and a footer), explicit `id` and `for` attributes on form inputs can lead to ID collisions. This causes screen readers and label clicks to focus the wrong input instance.
+**Action:** Always wrap `<input>` elements implicitly within `<label>` tags. Use `.sr-only` class on a nested `<span>` if a visual label is not accommodated by the design. This ensures proper programmatic association without risking DOM ID collisions.

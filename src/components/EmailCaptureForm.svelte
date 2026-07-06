@@ -169,7 +169,8 @@
     
     <!-- Email Input with Validation -->
     <div class="relative">
-      <div class="relative">
+      <label class="relative block">
+        <span class="sr-only">Email address</span>
         <input
           type="email"
           bind:value={email}
@@ -203,7 +204,7 @@
             </svg>
           </div>
         {/if}
-      </div>
+      </label>
       
       <!-- Email Suggestions -->
       {#if showSuggestions && suggestions.length > 0}
